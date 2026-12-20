@@ -11,7 +11,6 @@ final class FairPlayController: NSObject, ObservableObject {
     private var asset: AVURLAsset?
     private var playerItem: AVPlayerItem?
     private var keyDelegate: FairPlayResourceLoader?
-    private var player: AVPlayer?
 
     func reset() {
         player?.pause()
@@ -105,7 +104,7 @@ private final class FairPlayResourceLoader: NSObject, AVAssetResourceLoaderDeleg
                 }
                 log("Application certificate retrieved.")
 
-                let spc = try await loadingRequest.streamingContentKeyRequestData(
+                let spc = try loadingRequest.streamingContentKeyRequestData(
                     forApp: certificate,
                     contentIdentifier: contentIdentifier,
                     options: nil

@@ -54,7 +54,7 @@ enum ManifestInspector {
             let trimmed = line.trimmingCharacters(in: .whitespaces)
             if trimmed.hasPrefix("#EXT-X-KEY") {
                 if let range = trimmed.range(of: #"URI="([^"]+)""#, options: .regularExpression) {
-                    let raw = String(trimmed[range]).dropFirst(5).dropFirst().dropLast()
+                    let raw = String(trimmed[range]).dropFirst(5).dropLast()
                     add(String(raw), to: &refs)
                 }
             }
